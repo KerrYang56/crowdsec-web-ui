@@ -18,6 +18,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'es', labelKey: 'languages.es' },
   { code: 'ru', labelKey: 'languages.ru' },
   { code: 'zh', labelKey: 'languages.zh' },
+  { code: 'zh-tw', labelKey: 'languages.zh-tw' },
 ] as const;
 
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]['code'];
@@ -38,6 +39,7 @@ const localeLoaders: Record<SupportedLanguage, () => Promise<{ default: Record<s
   pt: () => import('../locales/pt.json'),
   ru: () => import('../locales/ru.json'),
   zh: () => import('../locales/zh.json'),
+  'zh-tw': () => import('../locales/zh-tw.json'),
 };
 const languageResourcePromises = new Map<SupportedLanguage, Promise<void>>();
 
@@ -91,6 +93,15 @@ function normalizeLanguageCode(language: string | null | undefined): SupportedLa
   const normalized = language.trim().toLowerCase().replace('_', '-');
   const exact = normalized as SupportedLanguage;
   if (supportedLanguageCodes.has(exact)) return exact;
+
+  if (
+    normalized === 'zh-hant' ||
+    normalized.startsWith('zh-hant-') ||
+    normalized === 'zh-hk' ||
+    normalized === 'zh-mo'
+  ) {
+    return 'zh-tw';
+  }
 
   const base = normalized.split('-')[0] as SupportedLanguage;
   return supportedLanguageCodes.has(base) ? base : null;

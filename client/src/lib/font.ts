@@ -88,6 +88,7 @@ const LANGUAGE_FONTS: Record<SupportedLanguage, FontPresetId> = {
   pt: 'ibm-plex-sans',
   ru: 'ibm-plex-sans',
   zh: 'noto-sans-sc',
+  'zh-tw': 'noto-sans-sc',
 };
 
 const presetsById = new Map<string, FontPreset>(FONT_PRESETS.map((preset) => [preset.id, preset]));

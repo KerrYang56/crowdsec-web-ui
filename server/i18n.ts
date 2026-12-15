@@ -9,12 +9,13 @@ import ko from '../client/src/locales/ko.json';
 import pt from '../client/src/locales/pt.json';
 import ru from '../client/src/locales/ru.json';
 import zh from '../client/src/locales/zh.json';
+import zhTw from '../client/src/locales/zh-tw.json';
 import type { CrowdsecDatabase } from './database';
 
 export const LANGUAGE_SETTING_KEY = 'language';
 export const BROWSER_LANGUAGE_SETTING = 'browser';
 
-export const SUPPORTED_SERVER_LANGUAGES = ['ar', 'en', 'de', 'fr', 'hi', 'ja', 'ko', 'pt', 'es', 'ru', 'zh'] as const;
+export const SUPPORTED_SERVER_LANGUAGES = ['ar', 'en', 'de', 'fr', 'hi', 'ja', 'ko', 'pt', 'es', 'ru', 'zh', 'zh-tw'] as const;
 export type SupportedServerLanguage = (typeof SUPPORTED_SERVER_LANGUAGES)[number];
 export type LanguagePreference = SupportedServerLanguage | typeof BROWSER_LANGUAGE_SETTING;
 export type TranslationValues = Record<string, string | number | boolean | null | undefined>;
@@ -32,6 +33,7 @@ const resources: Record<SupportedServerLanguage, Record<string, string>> = {
   pt,
   ru,
   zh,
+  'zh-tw': zhTw,
 };
 
 const supportedLanguageCodes = new Set<string>(SUPPORTED_SERVER_LANGUAGES);
@@ -40,6 +42,15 @@ function normalizeLanguageCode(language: string | null | undefined): SupportedSe
   if (!language) return null;
   const normalized = language.trim().toLowerCase().replace('_', '-');
   if (supportedLanguageCodes.has(normalized)) return normalized as SupportedServerLanguage;
+
+  if (
+    normalized === 'zh-hant' ||
+    normalized.startsWith('zh-hant-') ||
+    normalized === 'zh-hk' ||
+    normalized === 'zh-mo'
+  ) {
+    return 'zh-tw';
+  }
 
   const base = normalized.split('-')[0];
   return supportedLanguageCodes.has(base) ? base as SupportedServerLanguage : null;

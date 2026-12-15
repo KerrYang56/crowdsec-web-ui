@@ -411,6 +411,7 @@
   "languages.pt": "Português",
   "languages.ru": "Русский",
   "languages.zh": "中文",
+  "languages.zh-tw": "繁體中文",
   "pages.login.title": "欢迎回来",
   "pages.login.subtitle": "登录 {appName}",
   "pages.login.username": "用户名",
