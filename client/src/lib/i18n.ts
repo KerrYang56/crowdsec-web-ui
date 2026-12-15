@@ -54,6 +54,7 @@ if (!i18next.isInitialized) {
       resources: i18nResources,
       lng: 'en',
       fallbackLng: 'en',
+      lowerCaseLng: true,
       supportedLngs: SUPPORTED_LANGUAGES.map((language) => language.code),
       interpolation: {
         escapeValue: false,
